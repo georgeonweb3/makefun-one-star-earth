@@ -31,6 +31,9 @@ function main(): void {
   renameSync(tmp, file);
   const written = readFileSync(file, "utf8");
   if (written !== LINE) throw new Error("verify: entry.txt mismatch");
+  if (Buffer.byteLength(written, "utf8") !== Buffer.byteLength(LINE, "utf8")) {
+    throw new Error("verify: entry.txt byte length mismatch");
+  }
   checkGate(written);
 }
 
